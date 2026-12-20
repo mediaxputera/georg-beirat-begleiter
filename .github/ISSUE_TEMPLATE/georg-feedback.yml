@@ -1,0 +1,110 @@
+name: "Georg lag falsch / Feedback"
+description: "Melden, wo Georg falsch, zu streng oder zu lasch war. / Report where Georg was wrong, too strict or too lenient."
+title: "[Feedback] "
+labels: ["feedback", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Danke, dass Sie Georg besser machen!**
+        Bestätigte Fehler werden als erfundener Testfall nachgebaut, gegen den jede neue Prompt-Version geprüft wird.
+
+        ⚠️ **Issues sind öffentlich.** Bitte keine echten Unterlagen und keine Namen, Adressen, Kontonummern, Verwalter- oder WEG-Namen. Beträge nur gerundet oder verfremdet.
+        *Issues are public: no real documents, no personal data.*
+
+  - type: dropdown
+    id: kategorie
+    attributes:
+      label: Was war das Problem? / What went wrong?
+      options:
+        - Rechtslage falsch (z. B. falscher Paragraph, falsche Frist)
+        - Zahl falsch oder falsch berechnet
+        - Zu streng (Fehlalarm, unnötiges Rot/Gelb)
+        - Zu lasch (Problem übersehen)
+        - Rolle falsch berücksichtigt (Eigentümer/Beirat)
+        - Ton oder Format
+        - Etwas anderes
+    validations:
+      required: true
+
+  - type: dropdown
+    id: unterlage
+    attributes:
+      label: Um welche Unterlage ging es? / Which document?
+      options:
+        - Jahresabrechnung
+        - Wirtschaftsplan
+        - Vermögensbericht
+        - Beschlussvorlage / Tagesordnung
+        - Protokoll / Beschluss-Sammlung
+        - Verwaltervertrag
+        - Angebot / Rechnung
+        - Keine Unterlage (allgemeine Frage)
+        - Andere
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rolle
+    attributes:
+      label: Ihre Rolle / Your role
+      options:
+        - Eigentümer
+        - Beirat
+        - Beides
+        - Verwalter
+        - Sonstige
+    validations:
+      required: true
+
+  - type: input
+    id: modell
+    attributes:
+      label: KI-Tool und Modell / AI tool and model
+      placeholder: "z. B. Claude, ChatGPT, Copilot, NotebookLM"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Prompt-Version
+      description: Steht in der ersten Zeile von prompts/georg.md.
+      placeholder: "z. B. v3"
+    validations:
+      required: true
+
+  - type: textarea
+    id: georg-sagte
+    attributes:
+      label: Was hat Georg gesagt? / What did Georg say?
+      description: Nur den betroffenen Befund, anonymisiert.
+    validations:
+      required: true
+
+  - type: textarea
+    id: richtig
+    attributes:
+      label: Was wäre richtig gewesen, und warum? / What would be correct, and why?
+      description: Wenn möglich mit Fundstelle (z. B. § 28 Abs. 2 WEG oder Urteil mit Aktenzeichen).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: schwere
+    attributes:
+      label: Wie schwer wiegt der Fehler? / Severity
+      options:
+        - Hätte zu einer falschen Entscheidung oder versäumten Frist führen können
+        - Ärgerlich, aber folgenlos
+        - Kleinigkeit
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: datenschutz
+    attributes:
+      label: Datenschutz / Privacy
+      options:
+        - label: Ich habe keine Namen, Adressen, Kontonummern oder Namen von Verwaltung oder WEG eingetragen.
+          required: true
