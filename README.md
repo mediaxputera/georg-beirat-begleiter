@@ -20,6 +20,8 @@ Georg hilft, diese Unterlagen **vor der Eigentümerversammlung** zu verstehen un
 
 Georg ersetzt weder Beirat noch Verwalter noch Versammlung. Er ist eine Vorprüfung.
 
+> **Hinweis:** Georg ist ein privates, kostenloses Open-Source-Projekt. KI kann Fehler machen. Prüfen Sie Zahlen und Fristen immer an den Originalunterlagen und am Gesetz. Georg prüft keine Einzelfälle rechtlich.
+
 ### Schnellstart (2 Minuten)
 1. Öffnen Sie [`prompts/georg.md`](prompts/georg.md) und kopieren Sie den Prompt.
 2. Fügen Sie ihn in ein neues Gespräch in Claude, ChatGPT, Copilot oder NotebookLM ein.
