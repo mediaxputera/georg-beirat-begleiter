@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 1 interaktiv: Wirtschaftsplan vs. Jahresabrechnung – Georg Akademie</title>
+<style>
+:root{
+  --bg:#f5f4f0; --card:#fff; --card2:#f0eee8; --text:#1d2328; --muted:#5a646d; --line:#d8d4ca;
+  --acc:#1f5f8b; --acc-soft:#e3eef6; --acc-ink:#fff;
+  --ok:#1e7543; --ok-soft:#e3f2e8; --bad:#b0281f; --bad-soft:#fbe9e6; --hint:#7a5200; --hint-soft:#fbf2da;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14171a; --card:#1d2227; --card2:#262c32; --text:#e7eaed; --muted:#a2acb5; --line:#3a424a;
+  --acc:#6fb3e6; --acc-soft:#1d3346; --acc-ink:#0b1620;
+  --ok:#66cf8e; --ok-soft:#1b3326; --bad:#ff8f84; --bad-soft:#3d2320; --hint:#f0c46a; --hint-soft:#352c1b;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
+.brand{font-weight:700;font-size:.95rem}
+.brand small{font-weight:400;color:var(--muted)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px}
+.chip{flex:0 0 auto;min-height:44px;padding:4px 12px;border-radius:22px;border:1.5px solid var(--line);background:var(--card2);font-weight:600;font-size:.88rem;display:flex;align-items:center;gap:6px}
+.chip .d{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;opacity:.6}
+.chip.done .d{background:var(--ok);border-color:var(--ok);opacity:1}
+.chip[aria-current="step"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+main{max-width:820px;margin:0 auto;padding:16px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+h1{font-size:1.45rem;margin:.2em 0 .4em}
+h2{font-size:1.2rem;margin:0 0 .5em}
+.tag{color:var(--acc);font-weight:700;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);font-weight:600}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.link{background:none;border:none;color:var(--acc);text-decoration:underline;padding:8px 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.spacer{flex:1}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button,.opt{min-height:44px;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-weight:600;text-align:left}
+.seg button[aria-pressed="true"],.opt[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
+.ok-mark{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.bad-mark{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:center;font-weight:400}
+.opt .box{flex:0 0 auto;width:20px;height:20px;border-radius:5px;border:2px solid var(--muted)}
+.opt[aria-pressed="true"] .box{background:var(--acc);border-color:var(--acc)}
+.sentence{line-height:2.6}
+select{min-height:44px;padding:4px 8px;border-radius:9px;border:1.5px dashed var(--acc);background:var(--acc-soft);font-weight:600;max-width:100%}
+input.num{width:7em;min-height:44px;padding:6px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);text-align:right;font-size:1.05rem}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.hint{background:var(--hint-soft);border-left:4px solid var(--hint);border-radius:10px;padding:8px 12px;margin-top:8px}
+.merke{background:var(--acc-soft);border:1.5px solid var(--acc);border-radius:12px;padding:10px 14px;margin-top:10px}
+.merke b:first-child{color:var(--acc)}
+.case{background:var(--card2);border-radius:10px;padding:10px 12px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.progress{font-size:.85rem;color:var(--muted)}
+footer{max-width:820px;margin:0 auto;padding:0 14px 40px;font-size:.88rem;color:var(--muted)}
+footer a,main a{color:var(--acc)}
+@media (max-width:560px){body{font-size:16px}.card{padding:14px}}
+@media print{header,.row{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Georg Akademie · Modul 1 <small>Wirtschaftsplan vs. Jahresabrechnung</small></div>
+  <nav id="nav" aria-label="Stationen"></nav>
+</header>
+<main id="main"></main>
+<footer>
+  Georg – der WEG-Begleiter · Open Source (AGPL-3.0) ·
+  <a href="https://github.com/mediaxputera/georg-beirat-begleiter">GitHub</a> ·
+  <a href="01-wirtschaftsplan-vs-jahresabrechnung">Modul 1 als Text</a> ·
+  <a href="https://github.com/mediaxputera/georg-beirat-begleiter/issues/new/choose">Fehler melden</a><br>
+  Alle Beispiele sind erfunden. Stand: Dezember 2026.
+</footer>
+
+<script>
+(function(){
+"use strict";
+const KEY="georg-akademie-m1";
+let done={};
+try{ done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ done={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} }
+
+const S=[
+ {id:"start",short:"Start"},
+ {id:"zuordnen",short:"1 Zuordnen"},
+ {id:"saetze",short:"2 Sätze"},
+ {id:"rechnen",short:"3 Rechnen"},
+ {id:"abstimmen",short:"4 Abstimmung"},
+ {id:"beirat",short:"5 Beirat"},
+ {id:"merke",short:"Merkzettel"}
+];
+let cur=0;
+const main=document.getElementById("main"), nav=document.getElementById("nav");
+
+function el(tag,attrs,html){ const e=document.createElement(tag); if(attrs) for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html!=null) e.innerHTML=html; return e; }
+function renderNav(){
+  nav.innerHTML="";
+  S.forEach((s,i)=>{
+    const b=el("button",{class:"chip"+(done[s.id]?" done":""),type:"button"},'<span class="d"></span>'+s.short);
+    if(i===cur) b.setAttribute("aria-current","step");
+    b.onclick=()=>go(i);
+    nav.appendChild(b);
+  });
+}
+function go(i){ cur=i; renderNav(); main.innerHTML=""; VIEWS[S[i].id](); window.scrollTo(0,0); const c=nav.children[i]; if(c&&c.scrollIntoView) c.scrollIntoView({inline:"center",block:"nearest"}); }
+function finish(id){ done[id]=true; save(); renderNav(); }
+function navRow(card){
+  const r=el("div",{class:"row"});
+  if(cur>0){ const b=el("button",{class:"btn",type:"button"},"← Zurück"); b.onclick=()=>go(cur-1); r.appendChild(b); }
+  r.appendChild(el("span",{class:"spacer"}));
+  if(cur<S.length-1){ const n=el("button",{class:"btn primary",type:"button"},"Weiter →"); n.onclick=()=>go(cur+1); r.appendChild(n); }
+  card.appendChild(r);
+}
+function hintBox(card,hints){
+  const wrap=el("div"); let n=0;
+  const b=el("button",{class:"btn link",type:"button"},"Tipp anzeigen");
+  b.onclick=()=>{ if(n<hints.length){ wrap.appendChild(el("div",{class:"hint"},"<b>Tipp "+(n+1)+":</b> "+hints[n])); n++; } if(n>=hints.length) b.remove(); };
+  card.appendChild(b); card.appendChild(wrap);
+}
+
+const VIEWS={
+start(){
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Georg Akademie</div><h1>Wirtschaftsplan vs. Jahresabrechnung</h1>'+
+  '<p>Jedes Jahr bekommen Wohnungseigentümer zwei Zahlenwerke: den <b>Wirtschaftsplan</b> und die <b>Jahresabrechnung</b>. Dazu kommt der <b>Vermögensbericht</b>. In fünf kurzen Stationen lernen Sie, was was ist, wie man rechnet und worüber in der Versammlung abgestimmt wird.</p>'+
+  '<table><tr><th></th><th>Blickrichtung</th><th>Kernfrage</th></tr>'+
+  '<tr><td><b>Wirtschaftsplan</b></td><td>nach vorne</td><td>Wie viel Hausgeld zahlen wir?</td></tr>'+
+  '<tr><td><b>Jahresabrechnung</b></td><td>zurück</td><td>Hat das Hausgeld gereicht?</td></tr>'+
+  '<tr><td><b>Vermögensbericht</b></td><td>Stichtag</td><td>Was hat die Gemeinschaft?</td></tr></table>'+
+  '<p class="muted" style="margin-top:10px">Dauer: ca. 15 Minuten · Ihr Fortschritt wird in diesem Browser gespeichert.</p>';
+  main.appendChild(c); finish("start"); navRow(c);
+},
+
+zuordnen(){
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Station 1</div><h2>Was gehört wozu?</h2><p>Ordnen Sie jede Aussage dem richtigen Zahlenwerk zu.</p>';
+  const opts=["Wirtschaftsplan","Jahresabrechnung","Vermögensbericht"];
+  const Q=[
+    ["Zeigt die voraussichtlichen Kosten für das kommende Jahr.",0],
+    ["Vergleicht die tatsächlichen Kosten mit den gezahlten Vorschüssen.",1],
+    ["Zeigt den Stand der Erhaltungsrücklage und das wesentliche Gemeinschaftsvermögen.",2],
+    ["Daraus ergibt sich das monatliche Hausgeld.",0],
+    ["Daraus ergibt sich, ob eine Einheit nachzahlen muss oder ein Guthaben hat.",1],
+    ["Muss jedem Eigentümer zur Verfügung gestellt werden; darüber wird nicht abgestimmt.",2]
+  ];
+  const ans=Q.map(()=>-1), groups=[];
+  Q.forEach((q,i)=>{
+    const it=el("div",{class:"item"},"<div>"+q[0]+"</div>");
+    const sg=el("div",{class:"seg",role:"group"});
+    opts.forEach((o,j)=>{ const b=el("button",{type:"button","aria-pressed":"false"},o); b.onclick=()=>{ ans[i]=j; [...sg.children].forEach((x,k)=>{x.setAttribute("aria-pressed",k===j?"true":"false");x.classList.remove("ok-mark","bad-mark");}); }; sg.appendChild(b); });
+    groups.push(sg); it.appendChild(sg); c.appendChild(it);
+  });
+  const fb=el("div",{class:"fb"});
+  const chk=el("button",{class:"btn primary",type:"button"},"Prüfen");
+  chk.onclick=()=>{
+    let right=0;
+    Q.forEach((q,i)=>{ const b=groups[i].children[ans[i]]; [...groups[i].children].forEach(x=>x.classList.remove("ok-mark","bad-mark")); if(ans[i]===q[1]){right++; b.classList.add("ok-mark");} else if(b){ b.classList.add("bad-mark"); } });
+    if(right===Q.length){ fb.className="fb ok"; fb.innerHTML="Alles richtig! Merksatz: <b>Plan = Prognose, Abrechnung = Kassensturz, Vermögensbericht = Kontostand.</b>"; finish("zuordnen"); }
+    else { fb.className="fb bad"; fb.innerHTML=right+" von "+Q.length+" richtig. Schauen Sie bei den rot markierten noch einmal: Geht es um die <i>Zukunft</i>, die <i>Vergangenheit</i> oder einen <i>Stichtag</i>?"; }
+  };
+  const r=el("div",{class:"row"}); r.appendChild(chk); c.appendChild(r); c.appendChild(fb);
+  main.appendChild(c); navRow(c);
+},
+
+saetze(){
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Station 2</div><h2>Sätze vervollständigen</h2><p>Wählen Sie in jeder Lücke die richtige Ergänzung.</p>';
+  const SN=[
+    {pre:"Über den Wirtschaftsplan beschließen die Eigentümer nach § 28 Abs. 1 WEG",post:".",o:["den Plan als Ganzes","die Vorschüsse (Hausgeld)","gar nichts"],a:1,why:"Seit der WEG-Reform 2020 wird nur über die Vorschüsse beschlossen, das Zahlenwerk bereitet diesen Beschluss vor."},
+    {pre:"Bei der Jahresabrechnung wird beschlossen über",post:" (§ 28 Abs. 2 WEG).",o:["jede einzelne Kostenposition","Nachschüsse oder die Anpassung der Vorschüsse","den Vermögensbericht"],a:1,why:"Beschlossen wird die sogenannte Abrechnungsspitze, nicht die Abrechnung als Ganzes."},
+    {pre:"Wirtschaftsplan und Jahresabrechnung soll",post:" prüfen und mit einer Stellungnahme versehen, bevor beschlossen wird (§ 29 Abs. 2 WEG).",o:["die Verwaltung","der Verwaltungsbeirat","das Amtsgericht"],a:1,why:"Die Prüfung ist eine Aufgabe des Beirats, und zwar vor der Versammlung."}
+  ];
+  const sels=[];
+  SN.forEach(s=>{
+    const p=el("p",{class:"sentence"}); p.appendChild(document.createTextNode(s.pre+" "));
+    const sel=el("select",{"aria-label":"Lücke"}); sel.appendChild(el("option",{value:""},"… auswählen …"));
+    s.o.forEach((o,j)=>sel.appendChild(el("option",{value:String(j)},o)));
+    sel.onchange=()=>{ sel.classList.remove("ok-mark","bad-mark"); };
+    p.appendChild(sel); p.appendChild(document.createTextNode(s.post)); c.appendChild(p); sels.push(sel);
+  });
+  const fb=el("div",{class:"fb"});
+  const chk=el("button",{class:"btn primary",type:"button"},"Prüfen");
+  chk.onclick=()=>{
+    let right=0, notes=[];
+    SN.forEach((s,i)=>{ const v=sels[i].value; sels[i].classList.remove("ok-mark","bad-mark"); if(v===String(s.a)){right++;sels[i].classList.add("ok-mark");} else { if(v!=="") sels[i].classList.add("bad-mark"); notes.push("<li>"+s.why+"</li>"); } });
+    if(right===SN.length){ fb.className="fb ok"; fb.innerHTML="Richtig! Abgestimmt wird immer <b>über das Geld</b>, nicht über die Zahlenwerke selbst."; finish("saetze"); }
+    else { fb.className="fb bad"; fb.innerHTML=right+" von "+SN.length+" richtig.<ul>"+notes.join("")+"</ul>"; }
+  };
+  const r=el("div",{class:"row"}); r.appendChild(chk); c.appendChild(r); c.appendChild(fb);
+  main.appendChild(c); navRow(c);
+},
+
+rechnen(){
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Station 3</div><h2>Die Abrechnungsspitze ausrechnen</h2>'+
+  '<div class="merke"><b>Formel:</b> tatsächlicher Kostenanteil − gezahlte Vorschüsse = Abrechnungsspitze<br>positiv → <b>Nachschuss</b> · negativ → <b>Guthaben</b></div>';
+  const cases=[
+    {t:"Fall A",txt:"Ihr Wirtschaftsplan sieht <b>450 €</b> Hausgeld pro Monat vor. Laut Jahresabrechnung beträgt Ihr Kostenanteil <b>5.700 €</b>. Sie haben alle Vorschüsse gezahlt.",paid:5400,spitze:300,kind:0},
+    {t:"Fall B",txt:"Hausgeld laut Wirtschaftsplan: <b>380 €</b> pro Monat. Kostenanteil laut Jahresabrechnung: <b>4.380 €</b>. Alle Vorschüsse wurden gezahlt.",paid:4560,spitze:-180,kind:1}
+  ];
+  let solved=0;
+  cases.forEach(cs=>{
+    const box=el("div",{class:"case"});
+    box.innerHTML="<b>"+cs.t+"</b><p>"+cs.txt+"</p>";
+    const r1=el("p",null,"Gezahlte Vorschüsse im Jahr: ");
+    const i1=el("input",{class:"num",inputmode:"decimal","aria-label":"Gezahlte Vorschüsse in Euro"}); r1.appendChild(i1); r1.appendChild(document.createTextNode(" €"));
+    const r2=el("p",null,"Abrechnungsspitze: ");
+    const i2=el("input",{class:"num",inputmode:"decimal","aria-label":"Abrechnungsspitze in Euro"}); r2.appendChild(i2); r2.appendChild(document.createTextNode(" € "));
+    const r3=el("div",null,"Das ist ein …");
+    const sg=el("div",{class:"seg",role:"group"}); let kind=-1;
+    ["Nachschuss","Guthaben"].forEach((o,j)=>{ const b=el("button",{type:"button","aria-pressed":"false"},o); b.onclick=()=>{kind=j;[...sg.children].forEach((x,k)=>{x.setAttribute("aria-pressed",k===j?"true":"false");x.classList.remove("ok-mark","bad-mark");});}; sg.appendChild(b); });
+    r3.appendChild(sg);
+    box.appendChild(r1); box.appendChild(r2); box.appendChild(r3);
+    const fb=el("div",{class:"fb"});
+    const chk=el("button",{class:"btn primary",type:"button"},"Prüfen");
+    let ok=false;
+    function num(v){ v=String(v).replace(/\s|€/g,"").replace(/\./g,"").replace(",","."); return v===""?NaN:Number(v); }
+    chk.onclick=()=>{
+      const p=num(i1.value), s=num(i2.value); const msgs=[];
+      i1.className="num "+(p===cs.paid?"ok-mark":"bad-mark");
+      const sOk = s===cs.spitze || s===Math.abs(cs.spitze);
+      i2.className="num "+(sOk?"ok-mark":"bad-mark");
+      [...sg.children].forEach(x=>x.classList.remove("ok-mark","bad-mark"));
+      if(kind>=0) sg.children[kind].classList.add(kind===cs.kind?"ok-mark":"bad-mark");
+      if(p!==cs.paid) msgs.push("Vorschüsse: Monatsbetrag × 12.");
+      if(!sOk) msgs.push("Spitze: Kostenanteil minus gezahlte Vorschüsse.");
+      if(kind!==cs.kind) msgs.push("Positiv heißt nachzahlen, negativ heißt zu viel gezahlt.");
+      if(!msgs.length){ fb.className="fb ok"; fb.innerHTML="Richtig: "+cs.paid.toLocaleString("de-DE")+" € gezahlt, Abrechnungsspitze "+cs.spitze.toLocaleString("de-DE")+" € → <b>"+(cs.kind?"Guthaben von "+Math.abs(cs.spitze)+" €":"Nachschuss von "+cs.spitze+" €")+"</b>."; if(!ok){ok=true;solved++; if(solved===cases.length) finish("rechnen");} }
+      else { fb.className="fb bad"; fb.innerHTML="Noch nicht ganz:<ul><li>"+msgs.join("</li><li>")+"</li></ul>"; }
+    };
+    const r=el("div",{class:"row"}); r.appendChild(chk); box.appendChild(r);
+    hintBox(box,["Rechnen Sie zuerst aus, wie viel im ganzen Jahr gezahlt wurde: 12 Monate × Hausgeld.","Ziehen Sie die gezahlten Vorschüsse vom tatsächlichen Kostenanteil ab.","Ist das Ergebnis negativ, wurde mehr gezahlt als nötig."]);
+    box.appendChild(fb); c.appendChild(box);
+  });
+  main.appendChild(c); navRow(c);
+},
+
+abstimmen(){
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Station 4</div><h2>Worüber wird in der Versammlung abgestimmt?</h2><p>Wählen Sie <b>alle</b> zutreffenden Antworten.</p>';
+  const O=[
+    ["Über die Vorschüsse (Hausgeld) aus dem Wirtschaftsplan",true],
+    ["Über die Jahresabrechnung als Ganzes, Zeile für Zeile",false],
+    ["Über Nachschüsse oder die Anpassung der Vorschüsse aus der Jahresabrechnung",true],
+    ["Über den Vermögensbericht",false]
+  ];
+  const sel=O.map(()=>false), btns=[];
+  const wrap=el("div",{class:"opts"});
+  O.forEach((o,i)=>{ const b=el("button",{class:"opt",type:"button","aria-pressed":"false"},'<span class="box"></span><span>'+o[0]+"</span>"); b.onclick=()=>{sel[i]=!sel[i];b.setAttribute("aria-pressed",String(sel[i]));b.classList.remove("ok-mark","bad-mark");}; btns.push(b); wrap.appendChild(b); });
+  c.appendChild(wrap);
+  const fb=el("div",{class:"fb"});
+  const chk=el("button",{class:"btn primary",type:"button"},"Prüfen");
+  chk.onclick=()=>{
+    let allOk=true;
+    O.forEach((o,i)=>{ btns[i].classList.remove("ok-mark","bad-mark"); if(sel[i]===o[1]){ if(sel[i]) btns[i].classList.add("ok-mark"); } else { allOk=false; if(sel[i]) btns[i].classList.add("bad-mark"); } });
+    if(allOk){ fb.className="fb ok"; fb.innerHTML='Genau. Steht in der Einladung „Genehmigung der Jahresabrechnung", legt der BGH das so aus, dass nur über die Nachschüsse bzw. Anpassungen beschlossen wird (BGH, 19.07.2024, V ZR 102/23).'; finish("abstimmen"); }
+    else { fb.className="fb bad"; fb.innerHTML="Noch nicht ganz. Tipp: Abgestimmt wird nur dort, wo es um <b>Geld geht, das gezahlt wird</b>. Über den Vermögensbericht wird gar nicht abgestimmt."; }
+  };
+  const r=el("div",{class:"row"}); r.appendChild(chk); c.appendChild(r); c.appendChild(fb);
+  main.appendChild(c); navRow(c);
+},
+
+beirat(){
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Station 5</div><h2>Prüfen wie ein Beirat</h2>'+
+  '<div class="case">Die Jahresabrechnung zeigt: Die <b>Heizkosten</b> sind gegenüber dem Wirtschaftsplan um <b>40 %</b> gestiegen. Eine Erklärung liegt nicht bei. Ihre Einheit soll deshalb 480 € nachzahlen.</div>'+
+  '<p>Welche Schritte sind sinnvoll, <b>bevor</b> eingeladen wird? Wählen Sie alle passenden.</p>';
+  const O=[
+    ["Bei der Verwaltung nachfragen: Liegt es an Preis, Verbrauch oder Witterung? Belege einsehen.",true],
+    ["Fragen, ob der nächste Wirtschaftsplan angepasst wird, damit der Nachschuss nicht jedes Jahr kommt.",true],
+    ["Nichts tun und den Punkt in der Versammlung spontan ansprechen.",false],
+    ["Die Verwaltung anweisen, die Heizkosten aus der Abrechnung zu streichen.",false],
+    ["Prüfen: Woher kommt die Zahl? Gibt es Rechnung, Zählerstand oder Vertrag dazu?",true]
+  ];
+  const sel=O.map(()=>false), btns=[];
+  const wrap=el("div",{class:"opts"});
+  O.forEach((o,i)=>{ const b=el("button",{class:"opt",type:"button","aria-pressed":"false"},'<span class="box"></span><span>'+o[0]+"</span>"); b.onclick=()=>{sel[i]=!sel[i];b.setAttribute("aria-pressed",String(sel[i]));b.classList.remove("ok-mark","bad-mark");}; btns.push(b); wrap.appendChild(b); });
+  c.appendChild(wrap);
+  const fb=el("div",{class:"fb"});
+  const chk=el("button",{class:"btn primary",type:"button"},"Prüfen");
+  chk.onclick=()=>{
+    let allOk=true;
+    O.forEach((o,i)=>{ btns[i].classList.remove("ok-mark","bad-mark"); if(sel[i]===o[1]){ if(sel[i]) btns[i].classList.add("ok-mark"); } else { allOk=false; if(sel[i]) btns[i].classList.add("bad-mark"); } });
+    if(allOk){ fb.className="fb ok"; fb.innerHTML="Sehr gut. <b>Gute Beiratsarbeit heißt: Die Fehler verschwinden vor der Versammlung.</b> Der Beirat prüft und fragt nach, er kann die Verwaltung aber nicht anweisen."; finish("beirat"); }
+    else { fb.className="fb bad"; fb.innerHTML="Noch nicht ganz. Denken Sie daran: Der Beirat <b>prüft und fragt</b>, er weist nicht an. Und spontane Diskussionen in der Versammlung kosten Zeit."; }
+  };
+  const r=el("div",{class:"row"}); r.appendChild(chk); c.appendChild(r); c.appendChild(fb);
+  main.appendChild(c); navRow(c);
+},
+
+merke(){
+  done.merke=true; save();
+  const n=S.filter(s=>done[s.id]).length;
+  const c=el("div",{class:"card"});
+  c.innerHTML='<div class="tag">Merkzettel</div><h2>Das Wichtigste zum Mitnehmen</h2>'+
+  '<p class="progress">Fortschritt: '+n+' von '+S.length+' Stationen erledigt.</p>'+
+  '<div class="merke"><b>1.</b> Wirtschaftsplan = Prognose → Beschluss über die <b>Vorschüsse</b> (§ 28 Abs. 1 WEG).</div>'+
+  '<div class="merke"><b>2.</b> Jahresabrechnung = Kassensturz → Beschluss über <b>Nachschüsse oder Anpassung</b> (§ 28 Abs. 2 WEG).</div>'+
+  '<div class="merke"><b>3.</b> Vermögensbericht = Kontostand → <b>kein Beschluss</b> (§ 28 Abs. 4 WEG).</div>'+
+  '<div class="merke"><b>4.</b> Abrechnungsspitze = Kostenanteil − gezahlte Vorschüsse. Positiv: Nachschuss, negativ: Guthaben.</div>'+
+  '<div class="merke"><b>5.</b> Der Beirat prüft <b>vor</b> der Versammlung (§ 29 Abs. 2 WEG). Bei jeder Zahl fragen: <b>Woher kommt sie?</b></div>'+
+  '<div class="merke"><b>6.</b> Beschluss falsch? Klage innerhalb <b>1 Monat</b>, Begründung innerhalb <b>2 Monaten</b> (§ 45 WEG).</div>'+
+  '<h2 style="margin-top:18px">Wie geht es weiter?</h2><ul>'+
+  '<li><a href="02-beirats-fahrplan">Modul 2: Der Beirats-Fahrplan</a> – Ablauf und Fristen bis zur Versammlung</li>'+
+  '<li><a href="../../prompts/georg">Georg-Prompt</a> – mit Ihren echten Unterlagen in ChatGPT, Claude oder Copilot nutzen</li>'+
+  '<li><a href="https://github.com/mediaxputera/georg-beirat-begleiter/issues/new/choose">Feedback geben</a> – was war unklar?</li></ul>';
+  const r=el("div",{class:"row"});
+  const p=el("button",{class:"btn",type:"button"},"Merkzettel drucken"); p.onclick=()=>window.print(); r.appendChild(p);
+  const z=el("button",{class:"btn link",type:"button"},"Fortschritt zurücksetzen"); z.onclick=()=>{done={};save();go(0);}; r.appendChild(z);
+  c.appendChild(r);
+  main.appendChild(c); finish("merke"); navRow(c);
+}
+};
+go(0);
+})();
+</script>
+</body>
+</html>
