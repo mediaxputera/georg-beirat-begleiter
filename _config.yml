@@ -1,0 +1,5 @@
+title: "Georg – der WEG-Begleiter"
+description: "Kostenlose KI-Hilfe für Wohnungseigentümer und Verwaltungsbeiräte: Jahresabrechnung und Wirtschaftsplan vor der Eigentümerversammlung prüfen."
+lang: de
+plugins:
+  - jekyll-sitemap
