@@ -36,6 +36,9 @@ h2{font-size:1.2rem;margin:0 0 .5em}
 .muted{color:var(--muted)}
 .btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);font-weight:600}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip.locked{opacity:.45;cursor:not-allowed}
+.small{font-size:.88rem}
 .btn.link{background:none;border:none;color:var(--acc);text-decoration:underline;padding:8px 4px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .spacer{flex:1}
@@ -110,17 +113,24 @@ function renderNav(){
   S.forEach((s,i)=>{
     const b=el("button",{class:"chip"+(done[s.id]?" done":""),type:"button"},'<span class="d"></span>'+s.short);
     if(i===cur) b.setAttribute("aria-current","step");
-    b.onclick=()=>go(i);
+    if(!reachable(i)){ b.disabled=true; b.classList.add("locked"); b.title="Erst die vorherigen Stationen abschließen"; }
+    b.onclick=()=>{ if(reachable(i)) go(i); };
     nav.appendChild(b);
   });
 }
 function go(i){ cur=i; renderNav(); main.innerHTML=""; VIEWS[S[i].id](); window.scrollTo(0,0); const c=nav.children[i]; if(c&&c.scrollIntoView) c.scrollIntoView({inline:"center",block:"nearest"}); }
-function finish(id){ done[id]=true; save(); renderNav(); }
+function reachable(i){ for(let k=0;k<i;k++){ if(!done[S[k].id]) return false; } return true; }
+function finish(id){ done[id]=true; save(); renderNav(); document.querySelectorAll(".btn.next").forEach(b=>{ b.disabled=false; }); document.querySelectorAll(".lockmsg").forEach(m=>m.remove()); }
 function navRow(card){
   const r=el("div",{class:"row"});
   if(cur>0){ const b=el("button",{class:"btn",type:"button"},"← Zurück"); b.onclick=()=>go(cur-1); r.appendChild(b); }
   r.appendChild(el("span",{class:"spacer"}));
-  if(cur<S.length-1){ const n=el("button",{class:"btn primary",type:"button"},"Weiter →"); n.onclick=()=>go(cur+1); r.appendChild(n); }
+  if(cur<S.length-1){
+    const n=el("button",{class:"btn primary next",type:"button"},"Weiter →");
+    if(!done[S[cur].id]){ n.disabled=true; r.appendChild(el("span",{class:"lockmsg muted small"},"🔒 Erst alle Aufgaben dieser Station richtig lösen.")); }
+    n.onclick=()=>{ if(done[S[cur].id]) go(cur+1); };
+    r.appendChild(n);
+  }
   card.appendChild(r);
 }
 function hintBox(card,hints){
@@ -139,7 +149,7 @@ start(){
   '<tr><td><b>Wirtschaftsplan</b></td><td>nach vorne</td><td>Wie viel Hausgeld zahlen wir?</td></tr>'+
   '<tr><td><b>Jahresabrechnung</b></td><td>zurück</td><td>Hat das Hausgeld gereicht?</td></tr>'+
   '<tr><td><b>Vermögensbericht</b></td><td>Stichtag</td><td>Was hat die Gemeinschaft?</td></tr></table>'+
-  '<p class="muted" style="margin-top:10px">Dauer: ca. 15 Minuten · Ihr Fortschritt wird in diesem Browser gespeichert.</p>';
+  '<p class="muted" style="margin-top:10px">Dauer: ca. 15 Minuten · Jede Station wird erst freigeschaltet, wenn die vorherige richtig gelöst ist. Ihr Fortschritt wird in diesem Browser gespeichert.</p>';
   main.appendChild(c); finish("start"); navRow(c);
 },
 
