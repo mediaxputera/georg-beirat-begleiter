@@ -1,4 +1,4 @@
-# Modul 2: Der Beirats-Fahrplan – von der Abrechnung bis zur Versammlung
+# Modul 2: Jahresabrechnung prüfen als Beirat: Ablauf und Fristen
 
 - **Lernpfad:** Beirat · Aktive Eigentümer
 - **Dauer:** ca. 20 Minuten
