@@ -106,7 +106,7 @@ Kopieren Sie den Georg-Prompt aus [`prompts/georg.md`](../../prompts/georg.md) i
 - Der Antrag sollte deutlich vorher bei der Verwaltung sein, nach Faustregel etwa Anfang Mai.
 - Zeitplan für Prüfung, Fragen an die Verwaltung und Stellungnahme vor dem Einladungsversand.
 
-Prüfen Sie: Hat Georg nach Ihrer Gemeinschaftsordnung gefragt und richtig gerechnet? Wenn nicht, melden Sie es über das Feedback-Formular unter „Issues".
+Prüfen Sie: Hat Georg nach Ihrer Gemeinschaftsordnung gefragt und richtig gerechnet? Wenn nicht, melden Sie es über das [Feedback-Formular](https://github.com/mediaxputera/georg-beirat-begleiter/issues/new?template=georg-feedback.yml).
 
 ---
 
