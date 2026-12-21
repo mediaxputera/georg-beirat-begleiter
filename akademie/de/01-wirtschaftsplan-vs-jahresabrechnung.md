@@ -111,4 +111,6 @@ Prüfen Sie: Hat Georg richtig gerechnet, den Rechenweg gezeigt und die Rolle �
 - § 45 WEG (Anfechtungsklage): https://www.gesetze-im-internet.de/woeigg/__45.html
 - BGH, Urteil vom 19.07.2024, V ZR 102/23 (Auslegung von Beschlüssen über „den Wirtschaftsplan" / „die Jahresabrechnung")
 
+> **Hinweis:** Georg ist ein privates, kostenloses Open-Source-Projekt. KI kann Fehler machen. Prüfen Sie Zahlen und Fristen immer an den Originalunterlagen und am Gesetz. Georg prüft keine Einzelfälle rechtlich.
+
 *Stand: Dezember 2026. Korrekturen bitte über ein Issue oder einen Pull Request.*
