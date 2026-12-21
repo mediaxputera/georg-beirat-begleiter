@@ -1,8 +1,8 @@
 # Modul 1: Wirtschaftsplan vs. Jahresabrechnung
 
-**Lernpfad:** Neue Eigentümer · Beirat
-**Dauer:** ca. 15 Minuten
-**Gesetz:** § 28 WEG (Wirtschaftsplan, Jahresabrechnung, Vermögensbericht), § 29 Abs. 2 WEG (Beirat)
+- **Lernpfad:** Neue Eigentümer · Beirat
+- **Dauer:** ca. 15 Minuten
+- **Gesetz:** § 28 WEG (Wirtschaftsplan, Jahresabrechnung, Vermögensbericht), § 29 Abs. 2 WEG (Beirat)
 
 ---
 
@@ -77,6 +77,8 @@ Beschlossen wird in der Versammlung nur dieser Nachschuss (bzw. die Nachschüsse
 - Warum sind die Heizkosten gestiegen? Gibt es eine Erklärung (Preis, Verbrauch, Witterung)?
 - Muss der Wirtschaftsplan 2026 angepasst werden, damit der Nachschuss nicht jedes Jahr wiederkommt?
 - Stimmt die Rücklagenzuführung im Vermögensbericht mit dem Wirtschaftsplan überein?
+
+> **Gute Beiratsarbeit heißt: Die Fehler verschwinden vor der Versammlung.** Klären Sie Fragen mit der Verwaltung, bevor eingeladen wird. Wie das konkret abläuft, zeigt [Modul 2: Der Beirats-Fahrplan](02-beirats-fahrplan.md).
 
 ---
 
