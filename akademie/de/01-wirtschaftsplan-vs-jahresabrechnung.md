@@ -1,4 +1,4 @@
-# Modul 1: Wirtschaftsplan vs. Jahresabrechnung
+# Modul 1: Wirtschaftsplan und Jahresabrechnung: Unterschied einfach erklärt (WEG)
 
 - **Lernpfad:** Neue Eigentümer · Beirat
 - **Dauer:** ca. 15 Minuten
