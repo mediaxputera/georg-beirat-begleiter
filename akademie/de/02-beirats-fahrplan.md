@@ -118,4 +118,6 @@ Prüfen Sie: Hat Georg nach Ihrer Gemeinschaftsordnung gefragt und richtig gerec
 - § 29 WEG (Verwaltungsbeirat): https://www.gesetze-im-internet.de/woeigg/__29.html
 - § 45 WEG (Anfechtungsklage): https://www.gesetze-im-internet.de/woeigg/__45.html
 
+> **Hinweis:** Georg ist ein privates, kostenloses Open-Source-Projekt. KI kann Fehler machen. Prüfen Sie Zahlen und Fristen immer an den Originalunterlagen und am Gesetz. Georg prüft keine Einzelfälle rechtlich.
+
 *Stand: Dezember 2026. Korrekturen bitte über ein Issue oder einen Pull Request.*
