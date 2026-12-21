@@ -100,7 +100,7 @@ Kopieren Sie den Georg-Prompt aus [`prompts/georg.md`](../../prompts/georg.md) i
 
 **Lösung zum Vergleich:** 12 × 450 € = 5.400 € gezahlt; 5.700 € – 5.400 € = **300 € Nachschuss**. Abgestimmt wird über die Nachschüsse nach § 28 Abs. 2 Satz 1 WEG. Sinnvolle Fragen: Welche Kostenposition ist gegenüber dem Plan gestiegen und warum? Wird der neue Wirtschaftsplan entsprechend angepasst?
 
-Prüfen Sie: Hat Georg richtig gerechnet, den Rechenweg gezeigt und die Rolle „Eigentümer" berücksichtigt? Wenn nicht, melden Sie es über das [Feedback-Formular](https://github.com/mediaxputera/georg-beirat-begleiter/issues/new?template=georg-feedback.yml).
+Prüfen Sie: Hat Georg richtig gerechnet, den Rechenweg gezeigt und die Rolle „Eigentümer" berücksichtigt? Wenn nicht, melden Sie es kurz über das [Feedback-Formular](https://forms.gle/U8L1YsMZeD2eDBRZ6) (ohne Anmeldung) oder [auf GitHub](https://github.com/mediaxputera/georg-beirat-begleiter/issues/new?template=georg-feedback.yml).
 
 ---
 
